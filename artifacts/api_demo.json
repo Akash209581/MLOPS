@@ -1,0 +1,117 @@
+{
+  "base_url": "http://127.0.0.1:50109",
+  "health": {
+    "status_code": 200,
+    "body": {
+      "status": "healthy",
+      "model_loaded": true,
+      "registered_model_name": "early_backwash_classifier",
+      "registered_model_version": "1",
+      "selected_model_name": "LogisticRegression_Baseline"
+    }
+  },
+  "valid_request_1": {
+    "input": {
+      "record_id": "LIVE_VALID_01",
+      "inlet_turbidity": 10.5,
+      "differential_pressure": 0.3,
+      "flow_rate": 50.0,
+      "hours_since_backwash": 8,
+      "filter_media_age": 5,
+      "water_temperature": 21.0,
+      "chemical_dose_efficiency": 92.0,
+      "heavy_rain_alert": 0
+    },
+    "status_code": 200,
+    "response": {
+      "record_id": "LIVE_VALID_01",
+      "prediction_code": 0,
+      "prediction_label": "Continue Operation",
+      "backwash_probability": 6.8e-05,
+      "model_name": "LogisticRegression_Baseline",
+      "model_version": "1"
+    }
+  },
+  "valid_request_2": {
+    "input": {
+      "record_id": "LIVE_VALID_02",
+      "inlet_turbidity": 90.0,
+      "differential_pressure": 1.8,
+      "flow_rate": 138.0,
+      "hours_since_backwash": 62,
+      "filter_media_age": 30,
+      "water_temperature": 32.0,
+      "chemical_dose_efficiency": 48.0,
+      "heavy_rain_alert": 1
+    },
+    "status_code": 200,
+    "response": {
+      "record_id": "LIVE_VALID_02",
+      "prediction_code": 1,
+      "prediction_label": "Early Backwash Required",
+      "backwash_probability": 0.999508,
+      "model_name": "LogisticRegression_Baseline",
+      "model_version": "1"
+    }
+  },
+  "invalid_request_negative_turbidity": {
+    "input": {
+      "record_id": "LIVE_INVALID_NEG_TURB",
+      "inlet_turbidity": -5.0,
+      "differential_pressure": 0.8,
+      "flow_rate": 80.0,
+      "hours_since_backwash": 24,
+      "filter_media_age": 12,
+      "water_temperature": 24.0,
+      "chemical_dose_efficiency": 85.0,
+      "heavy_rain_alert": 0
+    },
+    "status_code": 422,
+    "response": {
+      "detail": [
+        {
+          "type": "greater_than_equal",
+          "loc": [
+            "body",
+            "inlet_turbidity"
+          ],
+          "msg": "Input should be greater than or equal to 0",
+          "input": -5.0,
+          "ctx": {
+            "ge": 0.0
+          }
+        }
+      ]
+    }
+  },
+  "invalid_request_chem_efficiency_gt_100": {
+    "input": {
+      "record_id": "LIVE_INVALID_CHEM_OVER_100",
+      "inlet_turbidity": 25.0,
+      "differential_pressure": 0.8,
+      "flow_rate": 80.0,
+      "hours_since_backwash": 24,
+      "filter_media_age": 12,
+      "water_temperature": 24.0,
+      "chemical_dose_efficiency": 105.0,
+      "heavy_rain_alert": 0
+    },
+    "status_code": 422,
+    "response": {
+      "detail": [
+        {
+          "type": "less_than_equal",
+          "loc": [
+            "body",
+            "chemical_dose_efficiency"
+          ],
+          "msg": "Input should be less than or equal to 100",
+          "input": 105.0,
+          "ctx": {
+            "le": 100.0
+          }
+        }
+      ]
+    }
+  }
+}

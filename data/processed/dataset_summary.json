@@ -1,0 +1,49 @@
+{
+  "V1": {
+    "rows": 800,
+    "positive_rate": 0.35625,
+    "splits": {
+      "train": 480,
+      "val": 160,
+      "test": 160
+    },
+    "feature_means": {
+      "inlet_turbidity": 49.9456,
+      "differential_pressure": 1.0602,
+      "flow_rate": 84.2134,
+      "hours_since_backwash": 36.6987,
+      "filter_media_age": 18.2925,
+      "water_temperature": 26.2268,
+      "chemical_dose_efficiency": 68.8608,
+      "heavy_rain_alert": 0.5012
+    }
+  },
+  "V2": {
+    "rows": 400,
+    "positive_rate": 0.6025,
+    "splits": {
+      "train": 240,
+      "val": 80,
+      "test": 80
+    },
+    "feature_means": {
+      "inlet_turbidity": 63.0611,
+      "differential_pressure": 1.2809,
+      "flow_rate": 101.6962,
+      "hours_since_backwash": 36.3675,
+      "filter_media_age": 19.465,
+      "water_temperature": 26.3419,
+      "chemical_dose_efficiency": 61.177,
+      "heavy_rain_alert": 0.4625
+    }
+  },
+  "pooled": {
+    "rows": 1200,
+    "positive_rate": 0.43833333333333335,
+    "splits": {
+      "train": 720,
+      "val": 240,
+      "test": 240
+    }
+  }
+}

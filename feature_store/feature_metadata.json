@@ -1,0 +1,92 @@
+{
+  "created_at_utc": "2026-12-07T09:27:11.091921+00:00",
+  "entity_key": "record_id",
+  "target_column": "early_backwash_required",
+  "base_features": [
+    "inlet_turbidity",
+    "differential_pressure",
+    "flow_rate",
+    "hours_since_backwash",
+    "filter_media_age",
+    "water_temperature",
+    "chemical_dose_efficiency",
+    "heavy_rain_alert"
+  ],
+  "derived_features": {
+    "solids_loading_rate": "inlet_turbidity * flow_rate",
+    "hydraulic_resistance": "differential_pressure / max(flow_rate, 1e-6)",
+    "coagulation_deficit_load": "inlet_turbidity * (100 - chemical_dose_efficiency) / 100",
+    "cumulative_filtered_volume": "hours_since_backwash * flow_rate",
+    "media_pressure_stress": "filter_media_age * differential_pressure",
+    "storm_turbidity_shock": "heavy_rain_alert * inlet_turbidity"
+  },
+  "feature_sets": {
+    "base_only": [
+      "inlet_turbidity",
+      "differential_pressure",
+      "flow_rate",
+      "hours_since_backwash",
+      "filter_media_age",
+      "water_temperature",
+      "chemical_dose_efficiency",
+      "heavy_rain_alert"
+    ],
+    "engineered_solids": [
+      "inlet_turbidity",
+      "differential_pressure",
+      "flow_rate",
+      "hours_since_backwash",
+      "filter_media_age",
+      "water_temperature",
+      "chemical_dose_efficiency",
+      "heavy_rain_alert",
+      "solids_loading_rate",
+      "coagulation_deficit_load"
+    ],
+    "engineered_minimal": [
+      "inlet_turbidity",
+      "differential_pressure",
+      "flow_rate",
+      "hours_since_backwash",
+      "filter_media_age",
+      "water_temperature",
+      "chemical_dose_efficiency",
+      "heavy_rain_alert",
+      "solids_loading_rate",
+      "hydraulic_resistance",
+      "coagulation_deficit_load"
+    ],
+    "engineered_full": [
+      "inlet_turbidity",
+      "differential_pressure",
+      "flow_rate",
+      "hours_since_backwash",
+      "filter_media_age",
+      "water_temperature",
+      "chemical_dose_efficiency",
+      "heavy_rain_alert",
+      "solids_loading_rate",
+      "hydraulic_resistance",
+      "coagulation_deficit_load",
+      "cumulative_filtered_volume",
+      "media_pressure_stress",
+      "storm_turbidity_shock"
+    ]
+  },
+  "row_counts": {
+    "total": 1200,
+    "by_version": {
+      "V1": 800,
+      "V2": 400
+    },
+    "by_split": {
+      "train": 720,
+      "val": 240,
+      "test": 240
+    }
+  },
+  "files": {
+    "parquet": "filter_features.parquet",
+    "csv": "filter_features.csv"
+  }
+}

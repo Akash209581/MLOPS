@@ -1,0 +1,8 @@
+{
+  "flow_name": "set12-backwash-mlops-pipeline",
+  "status": "COMPLETED",
+  "selected_model": "LogisticRegression_Baseline",
+  "registered_model_version": "1",
+  "val_macro_f1": 0.777119728058033,
+  "test_pooled_macro_f1": 0.8250075581085167
+}
